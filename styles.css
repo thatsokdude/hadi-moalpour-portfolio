@@ -76,8 +76,7 @@ html {
 .cta,
 .handle,
 .logo,
-.links,
-.watch {
+.links {
   display: flex;
   align-items: center;
 }
@@ -151,7 +150,7 @@ html {
 .intro {
   position: relative;
   isolation: isolate;
-  padding: 106px var(--edge) 66px;
+  padding: 116px var(--edge) 64px;
 }
 .introCopy {
   width: 45%;
@@ -192,23 +191,6 @@ h1 {
     inset 0 1px 0 #ada7ff,
     inset 0 0 0 1px #a5a5ff50,
     0 5px 22px #3e48f721;
-}
-.hm .watch {
-  position: absolute;
-  left: var(--edge);
-  bottom: 80px;
-  text-align: right;
-  gap: 16px;
-  flex-direction: row-reverse;
-  font-size: 18px;
-  font-weight: 600;
-}
-.watch small {
-  line-height: 1.6;
-  display: block;
-  font-size: 13px;
-  font-weight: 400;
-  color: #d2d5e4;
 }
 .disc {
   display: grid;
@@ -268,7 +250,7 @@ h2 {
   border-radius: 10px;
 }
 .project:nth-child(2) .cover {
-  aspect-ratio: 9/16;
+  aspect-ratio: 9/15;
 }
 .project:nth-child(3) .cover {
   aspect-ratio: 1.16;
@@ -348,20 +330,12 @@ h3 {
   right: auto;
   z-index: -1;
 }
-.film img {
+.film img,
+.film video {
   object-fit: cover;
   object-position: 65% 50%;
 }
-.film.preview:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: #657fff;
-  mix-blend-mode: color;
-  opacity: 0.54;
-  pointer-events: none;
-}
+
 .film:after {
   z-index: 2;
   pointer-events: none;
@@ -384,122 +358,12 @@ h3 {
     );
 }
 .film video {
-  display: none;
-  object-fit: contain;
-  background: #050608;
+  opacity: 0;
+  pointer-events: none;
 }
-.intro.on .film {
-  width: 100%;
-  z-index: 2;
-  top: 90px;
-  height: calc(100% - 90px);
-  background: #050608;
+.film.ready video {
+  opacity: 1;
 }
-.intro.on .film video {
-  display: block;
-}
-.intro.on .film:after,
-.intro.on .film img,
-.intro.on .watch,
-.intro.on .introCopy,
-.intro.on .track,
-.intro:not(.on) .end {
-  visibility: hidden;
-}
-.hm .end {
-  position: absolute;
-  top: 105px;
-  right: var(--edge);
-  z-index: 4;
-  border-radius: 50%;
-  padding: 10px;
-  background: #10131cdc;
-  border: 1px solid #ffffff55;
-}
-.track {
-  position: absolute;
-  bottom: 16px;
-  left: var(--edge);
-  right: var(--edge);
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 13px;
-  color: #c6cce1;
-  letter-spacing: 1px;
-}
-.hm .previewToggle {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  margin-left: -10px;
-  color: #e5e9ff;
-  border-radius: 50%;
-  transition:
-    color 0.25s,
-    background 0.25s;
-}
-.hm .previewToggle:hover {
-  background: #7e9ffe26;
-  color: var(--sky);
-}
-.previewToggle svg {
-  width: 19px;
-  height: 19px;
-}
-.previewToggle .pauseIcon {
-  stroke-width: 3.75;
-}
-.previewToggle .playIcon {
-  fill: currentColor;
-}
-.previewToggle.running .playIcon,
-.previewToggle:not(.running) .pauseIcon {
-  display: none;
-}
-.track time {
-  min-width: 3.1em;
-  text-align: center;
-}
-.track input {
-  flex: 1;
-  min-width: 0;
-  height: 28px;
-  appearance: none;
-  cursor: pointer;
-  background:
-    linear-gradient(90deg, var(--deep), var(--sky), var(--lav)) left 6px /
-      var(--progress, 0%) 2px no-repeat,
-    linear-gradient(#ffffff40, #ffffff40) center 6px/100% 1px no-repeat,
-    repeating-linear-gradient(90deg, #adb9ff91 0 1px, transparent 1px 6.25%)
-      center 6px/100% 14px no-repeat,
-    repeating-linear-gradient(90deg, #a6afc25c 0 1px, transparent 1px 1.5625%)
-      center 6px/100% 7px no-repeat;
-}
-.track input::-webkit-slider-thumb {
-  appearance: none;
-  width: 11px;
-  height: 24px;
-  background: var(--lav);
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 25%,
-    60% 41%,
-    60% 100%,
-    40% 100%,
-    40% 41%,
-    0 25%
-  );
-}
-.track input::-moz-range-thumb {
-  background: var(--lav);
-  border-radius: 0;
-  width: 3px;
-  height: 22px;
-}
-
 .mast .links a:hover,
 .handle:hover,
 .foot a:hover {
@@ -580,32 +444,14 @@ button:hover .disc {
 }
 .cover:after {
   content: "";
-  background: linear-gradient(
-    180deg,
-    #0506087a,
-    transparent 27%,
-    transparent 59%,
-    #05060899
-  );
-  border: 1px solid #aba7fe36;
-  border-radius: inherit;
-  transition: border-color 0.35s;
-}
-.cover:hover:after {
-  border-color: #aba7fe99;
+  background: linear-gradient(180deg, transparent, transparent 59%, #05060899);
 }
 .cover .disc,
-.cover small,
 .cover time {
   position: absolute;
   z-index: 1;
 }
-.cover small {
-  top: 14px;
-  right: 18px;
-  font-size: 13px;
-  text-shadow: 0 1px 3px #000;
-}
+
 .cover time {
   bottom: 21px;
   right: 18px;
@@ -624,7 +470,7 @@ button:hover .disc {
 }
 .project video {
   display: none;
-  object-fit: contain;
+  object-fit: cover;
   background: #050608;
 }
 .project.playing video {
@@ -635,6 +481,25 @@ button:hover .disc {
 }
 .screen {
   position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ada7ff42;
+  transition: box-shadow 0.25s;
+}
+.screen:hover:after,
+.screen:focus-within:after {
+  box-shadow: inset 0 0 0 1px #ada7ffa6;
+}
+.project video:fullscreen {
+  object-fit: contain;
+  border-radius: 0;
 }
 
 .services article {
@@ -667,15 +532,10 @@ button:hover .disc {
   border: 1px solid #ffffff60;
   border-radius: 50%;
 }
-.hm .closeClip:hover,
-.hm .end:hover {
+.hm .closeClip:hover {
   background: #3f4afe;
 }
-.film.preview video {
-  display: block;
-  object-fit: cover;
-  object-position: 65% 50%;
-}
+
 .notice {
   position: fixed;
   bottom: 18px;
@@ -814,8 +674,9 @@ video {
     width: 100%;
     height: clamp(328px, 92vw, 520px);
   }
-  .film img {
-    object-position: 55% center;
+  .film img,
+  .film video {
+    object-position: 50% center;
   }
   .film:after {
     background: linear-gradient(
@@ -847,15 +708,7 @@ video {
     padding: 12px;
     gap: 14px;
   }
-  .hm .watch {
-    top: clamp(208px, 57vw, 366px);
-    bottom: auto;
-    font-size: 15px;
-    gap: 12px;
-  }
-  .watch small {
-    font-size: 11px;
-  }
+
   .disc {
     width: 48px;
     height: 48px;
@@ -863,19 +716,7 @@ video {
   .disc svg {
     height: 18px;
   }
-  .track {
-    top: clamp(264px, 72vw, 446px);
-    bottom: auto;
-    font-size: 11px;
-    gap: 7px;
-  }
-  .intro.on .film {
-    top: 69px;
-    height: calc(100% - 69px);
-  }
-  .hm .end {
-    top: 90px;
-  }
+
   .gallery,
   .offers,
   .contact {
@@ -913,11 +754,7 @@ video {
     margin-top: 9px;
     font-size: 15px;
   }
-  .cover small {
-    font-size: 11px;
-    right: 10px;
-    top: 9px;
-  }
+
   .cover .disc {
     width: 33px;
     height: 33px;
@@ -966,19 +803,6 @@ video {
   .foot {
     font-size: 13px;
   }
-  .film.preview video {
-    object-position: 55% center;
-  }
-  .hm .intro.on .film video {
-    object-position: center;
-  }
-  .hm .track input {
-    height: 36px;
-    background-position-y: 10px;
-  }
-  .hm .intro.on .film {
-    height: min(100% - 69px, 100svh - 69px);
-  }
 }
 @media (max-width: 355px) {
   .hm {
@@ -1003,18 +827,12 @@ video {
   .summary {
     text-wrap: pretty;
   }
-  .hm .watch {
-    top: clamp(285px, 57vw, 368px);
-  }
+
   .services article {
     padding: 24px 0 8px;
   }
 }
-@media (max-height: 550px) and (min-width: 721px) {
-  .intro.on .film {
-    height: calc(100svh - 90px);
-  }
-}
+
 @media (prefers-reduced-motion: reduce) {
   .hm .cta:hover .telegram,
   .hm .handle:hover .telegram,
@@ -1023,22 +841,6 @@ video {
   .hm button:hover .disc {
     transform: none;
   }
-}
-.hm .watch svg {
-  width: 41%;
-  height: 41%;
-  margin-left: 0;
-  stroke-width: 1.55;
-}
-.watch .disc {
-  backdrop-filter: blur(14px);
-  background: linear-gradient(150deg, #a5a5ff4d, #4450fe24 78%);
-  box-shadow:
-    0 0 0 5px #0d122245,
-    inset 0 1px 5px #9aa3ff4d;
-}
-.watch:hover .disc {
-  background: var(--blue);
 }
 .cover:not(:hover) .disc {
   background: #22263794;

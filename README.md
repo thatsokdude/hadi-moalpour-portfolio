@@ -19,9 +19,10 @@ Push the site to your GitHub repository with `index.html` in its root. In Settin
 ## Content
 
 - Edit the Persian text and the three Telegram anchors in `index.html`. The current destination is [@oneatem](https://t.me/oneatem).
-- Replace the demo files in `media/` with matching MP4 and JPG pairs. Use H.264 MP4 with fast start and AAC if audio is needed. The reel, story and brand slots are landscape. The short slot is portrait.
-- When changing media, update poster descriptions, duration labels, and the reel slider maximum in `index.html`. The timeline also reads the actual duration when the video loads. Keep the demo labels until footage has been replaced with approved work.
-- `styles.css` contains layout and motion. `portfolio.js` controls seeking and playback. Native controls provide volume and fullscreen where supported by the browser.
+- Replace the demo files in `media/` with matching MP4 and JPG pairs. Use H.264 MP4 with fast start and AAC if audio is needed. The story and brand slots are landscape. The short slot is portrait.
+- The silent hero uses `loop.mp4` or `loop-small.mp4` and their first-frame JPG posters. It pauses offscreen, during gallery playback, and in hidden tabs. Reduced motion and data saver use a still. The original reel remains in the media folder for editing.
+- When changing gallery media, update poster descriptions and duration labels in `index.html`. Keep the demo labels until footage has been replaced with approved work.
+- `styles.css` contains layout and motion. `portfolio.js` manages playback. Native controls provide volume and fullscreen where supported by the browser.
 
 ## Demo sources and typography
 

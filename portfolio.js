@@ -1,135 +1,57 @@
 "use strict";
-
-const hero = document.querySelector(".intro");
-const film = hero.querySelector(".film");
+const film = document.querySelector(".film");
 const reel = film.querySelector("video");
-const seek = hero.querySelector("input");
-const [position, duration] = hero.querySelectorAll("time");
 const notice = document.querySelector(".notice");
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const smallScreen = window.matchMedia("(max-width: 720px)");
 let active = null;
 let messageTimer;
+let inView = !("IntersectionObserver" in window);
 
-function clock(seconds) {
-  return [Math.floor(seconds / 60), Math.floor(seconds % 60)]
-    .map((n) => String(n).padStart(2, "0"))
-    .join(":");
-}
-
-const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-const toggle = hero.querySelector(".previewToggle");
-const track = hero.querySelector(".track");
-let previewEnabled = !motion.matches;
-let inView = !location.hash || location.hash === "#home";
-let cued = false;
-let frameId;
-
-function updateTime(seconds = reel.currentTime) {
-  const time = Math.min(seconds, seek.max);
-  seek.value = time;
-  const label = clock(time);
-  if (position.textContent !== label) position.textContent = label;
-  seek.setAttribute("aria-valuetext", seek.value + " ثانیه");
-  seek.style.setProperty("--progress", (time / seek.max) * 100 + "%");
-}
-
-function followPreview() {
-  if (active?.video === reel || reel.paused) return;
-  if (Math.abs(reel.currentTime - seek.valueAsNumber) >= 0.05) updateTime();
-  frameId = requestAnimationFrame(followPreview);
-}
-
-function showPlayState(playing) {
-  toggle.classList.toggle("running", playing);
-  toggle.setAttribute(
-    "aria-label",
-    playing ? "توقف پیش‌نمایش" : "پخش پیش‌نمایش",
-  );
-}
-
-function syncPreview() {
-  if (active?.video === reel) return;
-  if (active || !inView || document.hidden || !previewEnabled) {
+// Load a single silent rendition, only when the hero can be seen.
+function syncLoop() {
+  if (
+    active ||
+    !inView ||
+    document.hidden ||
+    motion.matches ||
+    navigator.connection?.saveData
+  ) {
     reel.pause();
+    if (motion.matches) film.classList.remove("ready");
     return;
   }
-  reel.play().catch((error) => {
-    if (error.name !== "AbortError" && active?.video !== reel)
-      showPlayState(false);
-  });
+  if (!reel.hasAttribute("src")) {
+    reel.muted = true;
+    reel.src = smallScreen.matches ? "media/loop-small.mp4" : "media/loop.mp4";
+  }
+  if (reel.paused && !reel.error) {
+    // Autoplay restrictions leave the matching poster visible.
+    reel.play().catch(() => {});
+  }
 }
-
-function preparePreview() {
-  reel.muted = true;
-  reel.loop = true;
-  reel.controls = false;
-  reel.tabIndex = -1;
-  reel.setAttribute("aria-hidden", "true");
-  film.classList.add("preview");
-  syncPreview();
-}
-
-reel.addEventListener("playing", () => {
-  if (active?.video === reel) return;
-  showPlayState(true);
-  cancelAnimationFrame(frameId);
-  followPreview();
-});
-reel.addEventListener("pause", () => {
-  cancelAnimationFrame(frameId);
-  showPlayState(false);
-});
-
-toggle.addEventListener("click", () => {
-  previewEnabled = reel.paused;
-  if (reel.error) reel.load();
-  inView = true;
-  if (previewEnabled && active) closePlayer(false);
-  syncPreview();
-});
-
-seek.addEventListener("input", () => {
-  if (active?.video === reel) return;
-  cued = true;
-  previewEnabled = false;
-  reel.pause();
-  updateTime(seek.valueAsNumber);
-  reel.currentTime = seek.valueAsNumber;
-});
-reel.addEventListener("loadedmetadata", () => {
-  if (!Number.isFinite(reel.duration)) return;
-  duration.textContent = clock(Math.round(reel.duration));
-  seek.max = Math.max(0.1, reel.duration - 0.1).toFixed(1);
-  if (cued) reel.currentTime = seek.valueAsNumber;
-});
-
-motion.addEventListener("change", () => {
-  previewEnabled = !motion.matches;
-  syncPreview();
-});
+reel.addEventListener("playing", () => film.classList.add("ready"));
+reel.addEventListener("error", () => film.classList.remove("ready"));
 if ("IntersectionObserver" in window) {
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
-    syncPreview();
+    syncLoop();
   });
   visibility.observe(film);
-} else inView = true;
+}
+motion.addEventListener("change", syncLoop);
+window.addEventListener("pageshow", syncLoop);
+syncLoop();
 
-preparePreview();
-updateTime();
-
-function closePlayer(restoreFocus = true) {
+function closePlayer(restoreFocus = true, switching = false) {
   if (!active) return;
   const { container, video, button, close } = active;
   active = null;
   video.pause();
   if (video.readyState >= 1) video.currentTime = 0;
   close.hidden = true;
-  container.classList.remove("on", "playing");
-  if (video === reel) {
-    cued = false;
-    updateTime(0);
-    preparePreview();
-  } else syncPreview();
+  container.classList.remove("playing");
+  if (!switching) syncLoop();
   if (restoreFocus) button.focus({ preventScroll: true });
 }
 
@@ -140,31 +62,20 @@ function showError() {
   messageTimer = setTimeout(() => (notice.hidden = true), 5000);
 }
 
-function bindPlayer(container, isReel = false) {
+function bindPlayer(container) {
   const video = container.querySelector("video");
-  const button = container.querySelector(isReel ? ".watch" : ".cover");
-  const close = container.querySelector(isReel ? ".end" : ".closeClip");
+  const button = container.querySelector(".cover");
+  const close = container.querySelector(".closeClip");
   const player = { container, video, button, close };
   close.hidden = true;
   button.addEventListener("click", async () => {
-    closePlayer(false);
+    closePlayer(false, true);
     active = player;
-    if (!isReel) syncPreview();
+    syncLoop();
     notice.hidden = true;
     if (video.error) video.load();
-    container.classList.add(isReel ? "on" : "playing");
+    container.classList.add("playing");
     close.hidden = false;
-    if (isReel) {
-      film.classList.remove("preview");
-      video.tabIndex = 0;
-      video.controls = true;
-      video.removeAttribute("aria-hidden");
-      video.loop = false;
-      video.muted = false;
-      if (!cued) video.currentTime = 0;
-      cancelAnimationFrame(frameId);
-      hero.scrollIntoView({ block: "start" });
-    }
     video.focus({ preventScroll: true });
     try {
       await video.play();
@@ -183,17 +94,12 @@ function bindPlayer(container, isReel = false) {
   });
   video.addEventListener("error", () => {
     if (active === player) {
-      if (isReel) previewEnabled = false;
       closePlayer();
       showError();
-    } else if (video === reel && film.classList.contains("preview")) {
-      previewEnabled = false;
-      showPlayState(false);
     }
   });
 }
 
-bindPlayer(hero, true);
 document.querySelectorAll(".project").forEach((project) => bindPlayer(project));
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !document.fullscreenElement) closePlayer();
@@ -203,7 +109,7 @@ document
   .forEach((link) => link.addEventListener("click", () => closePlayer(false)));
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) active?.video.pause();
-  syncPreview();
+  syncLoop();
 });
 
 // Reveal once per item. The page stays fully visible if motion is disabled or unsupported.
