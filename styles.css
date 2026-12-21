@@ -23,8 +23,11 @@ html {
 .hm {
   --ink: #050608;
   --mute: #a6afc2;
-  --lav: #aba7fe;
-  --blue: #4a57fe;
+  --lav: #ada7ff;
+  --sky: #7e9ffe;
+  --iris: #6177ff;
+  --blue: #4450fe;
+  --deep: #3e48f7;
   --edge: 6vw;
   font:
     400 16px/1.9 Vazirmatn,
@@ -112,8 +115,38 @@ html {
   font-size: 16px;
   font-weight: 500;
 }
-.handle svg {
-  color: #aba7fe;
+.hm .telegram {
+  fill: currentColor;
+  stroke: none;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.hm .handle .telegram {
+  fill: url(#iris);
+  width: 24px;
+  height: 24px;
+}
+.handle:hover .telegram,
+.cta:hover .telegram {
+  transform: translate(2px, -2px) rotate(-6deg);
+}
+.links a {
+  position: relative;
+}
+.links a:after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s ease;
+  background: var(--sky);
+}
+.links a:hover:after,
+.links a:focus-visible:after {
+  transform: scaleX(1);
 }
 .intro {
   position: relative;
@@ -130,7 +163,7 @@ h1 {
   line-height: 1.42;
 }
 .profession {
-  color: var(--lav);
+  color: #a5b5ff;
   font-weight: 600;
   font-size: 1.82vw;
   margin: 0 0 16px;
@@ -142,15 +175,23 @@ h1 {
   max-width: 420px;
 }
 .hm .cta {
-  background: var(--blue);
-  padding: 14px 23px;
-  border-radius: 4px;
+  background: linear-gradient(
+    174deg,
+    #7e9ffe -30%,
+    #5164fe 32%,
+    var(--deep) 90%
+  );
+  padding: 14px 24px;
+  border-radius: 10px;
   gap: 24px;
   font-weight: 600;
   justify-content: center;
   width: fit-content;
   margin-top: 30px;
-  box-shadow: inset 0 1px #ffffff45;
+  box-shadow:
+    inset 0 1px 0 #ada7ff,
+    inset 0 0 0 1px #a5a5ff50,
+    0 5px 22px #3e48f721;
 }
 .hm .watch {
   position: absolute;
@@ -163,6 +204,7 @@ h1 {
   font-weight: 600;
 }
 .watch small {
+  line-height: 1.6;
   display: block;
   font-size: 13px;
   font-weight: 400;
@@ -173,8 +215,9 @@ h1 {
   place-items: center;
   width: 65px;
   height: 65px;
-  background: #ffffff12;
-  border: 1px solid #ffffff6b;
+  background: #10131c80;
+  border: 1px solid #c0ceff90;
+  box-shadow: inset 0 1px 7px #93a2ff24;
 
   border-radius: 50%;
 }
@@ -222,7 +265,7 @@ h2 {
   aspect-ratio: 1.45;
   background: #10131c;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 10px;
 }
 .project:nth-child(2) .cover {
   aspect-ratio: 9/16;
@@ -236,13 +279,14 @@ h2 {
   font-weight: 600;
 }
 .offers {
-  background: #10131c;
+  background: #0b0e17;
+  border-block: 1px solid #7e9ffe15;
   padding-block: 82px 96px;
 }
 .services {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+  gap: 4vw;
   margin-top: 36px;
 }
 
@@ -266,7 +310,7 @@ h3 {
 }
 .contact .cta {
   margin-inline: auto;
-  width: min(100%, 440px);
+  width: min(100%, 312px);
   gap: 8px;
   min-height: 62px;
 }
@@ -308,7 +352,19 @@ h3 {
   object-fit: cover;
   object-position: 65% 50%;
 }
+.film.preview:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #657fff;
+  mix-blend-mode: color;
+  opacity: 0.54;
+  pointer-events: none;
+}
 .film:after {
+  z-index: 2;
+  pointer-events: none;
   content: "";
   background:
     linear-gradient(
@@ -321,7 +377,7 @@ h3 {
     linear-gradient(
       0deg,
       #050608 0%,
-      #05060888 18%,
+      #05060899 18%,
       transparent 47%,
       #05060817 67%,
       #050608cd
@@ -362,7 +418,7 @@ h3 {
 }
 .track {
   position: absolute;
-  bottom: 23px;
+  bottom: 16px;
   left: var(--edge);
   right: var(--edge);
   display: flex;
@@ -372,6 +428,40 @@ h3 {
   color: #c6cce1;
   letter-spacing: 1px;
 }
+.hm .previewToggle {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-left: -10px;
+  color: #e5e9ff;
+  border-radius: 50%;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.hm .previewToggle:hover {
+  background: #7e9ffe26;
+  color: var(--sky);
+}
+.previewToggle svg {
+  width: 19px;
+  height: 19px;
+}
+.previewToggle .pauseIcon {
+  stroke-width: 3.75;
+}
+.previewToggle .playIcon {
+  fill: currentColor;
+}
+.previewToggle.running .playIcon,
+.previewToggle:not(.running) .pauseIcon {
+  display: none;
+}
+.track time {
+  min-width: 3.1em;
+  text-align: center;
+}
 .track input {
   flex: 1;
   min-width: 0;
@@ -379,6 +469,8 @@ h3 {
   appearance: none;
   cursor: pointer;
   background:
+    linear-gradient(90deg, var(--deep), var(--sky), var(--lav)) left 6px /
+      var(--progress, 0%) 2px no-repeat,
     linear-gradient(#ffffff40, #ffffff40) center 6px/100% 1px no-repeat,
     repeating-linear-gradient(90deg, #adb9ff91 0 1px, transparent 1px 6.25%)
       center 6px/100% 14px no-repeat,
@@ -389,7 +481,7 @@ h3 {
   appearance: none;
   width: 11px;
   height: 24px;
-  background: #93a2ff;
+  background: var(--lav);
   clip-path: polygon(
     0 0,
     100% 0,
@@ -402,7 +494,7 @@ h3 {
   );
 }
 .track input::-moz-range-thumb {
-  background: #93a2ff;
+  background: var(--lav);
   border-radius: 0;
   width: 3px;
   height: 22px;
@@ -411,15 +503,15 @@ h3 {
 .mast .links a:hover,
 .handle:hover,
 .foot a:hover {
-  color: #aba7fe;
+  color: var(--lav);
 }
 .hm .cta {
   transition:
-    background 0.2s,
+    filter 0.25s,
     transform 0.32s cubic-bezier(0.18, 1.6, 0.35, 1);
 }
 .hm .cta:hover {
-  background: #5c72fc;
+  filter: brightness(1.13);
 }
 .hm .cta:active {
   background: #3f4afe;
@@ -432,7 +524,7 @@ h3 {
     transform 0.3s;
 }
 button:hover .disc {
-  background: #4a57fe;
+  background: var(--blue);
   transform: scale(1.06);
 }
 .gallery {
@@ -456,7 +548,8 @@ button:hover .disc {
   html {
     scroll-behavior: auto;
   }
-  .hm * {
+  .hm *,
+  .hm *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -469,7 +562,6 @@ button:hover .disc {
 .hm .cover {
   display: block;
   width: 100%;
-  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
 }
 .cover img,
 .cover:after,
@@ -496,6 +588,8 @@ button:hover .disc {
     #05060899
   );
   border: 1px solid #aba7fe36;
+  border-radius: inherit;
+  transition: border-color 0.35s;
 }
 .cover:hover:after {
   border-color: #aba7fe99;
@@ -544,15 +638,23 @@ button:hover .disc {
 }
 
 .services article {
-  background: linear-gradient(#151929, #10131c);
-  padding: 24px;
-  border: 1px solid #aba7fe38;
-  border-top-color: #aba7fe90;
-  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+  padding: 30px 0 0;
+  border-top: 1px solid #9aa3ff40;
 }
 
+.hm .serviceIcon {
+  width: 45px;
+  height: 45px;
+  color: #bdc8ff;
+  margin-bottom: 20px;
+}
+.serviceIcon .accent {
+  stroke: var(--sky);
+  fill: #6177ff38;
+}
 .services p {
   line-height: 2;
+  max-width: 39ch;
 }
 
 /* Playback and feedback */
@@ -645,7 +747,7 @@ video {
     gap: 14px;
   }
   .services article {
-    padding: 17px;
+    padding: 22px 0 0;
   }
   .services p {
     font-size: 15px;
@@ -719,7 +821,8 @@ video {
     background: linear-gradient(
       #050608d6,
       transparent 37%,
-      #05060822 54%,
+      #05060833 48%,
+      #0506089e 78%,
       #050608 99%
     );
   }
@@ -761,10 +864,10 @@ video {
     height: 18px;
   }
   .track {
-    top: clamp(270px, 73vw, 452px);
+    top: clamp(264px, 72vw, 446px);
     bottom: auto;
     font-size: 11px;
-    gap: 10px;
+    gap: 7px;
   }
   .intro.on .film {
     top: 69px;
@@ -835,11 +938,26 @@ video {
     margin-top: 20px;
   }
   .services article {
-    padding: 18px;
+    padding: 24px 0 6px;
+  }
+  .hm .serviceIcon {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+  }
+  .services p {
+    max-width: none;
+    grid-column: 1/-1;
+  }
+  .services article {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px 12px;
   }
   .services h3 {
     font-size: 18px;
-    margin-bottom: 6px;
+    margin-bottom: 0;
   }
   .services p,
   .contact p {
@@ -889,7 +1007,7 @@ video {
     top: clamp(285px, 57vw, 368px);
   }
   .services article {
-    padding: 25px;
+    padding: 24px 0 8px;
   }
 }
 @media (max-height: 550px) and (min-width: 721px) {
@@ -898,14 +1016,29 @@ video {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hm .cta:hover .telegram,
+  .hm .handle:hover .telegram,
   .hm .cover:hover img,
   .hm .cta:active,
   .hm button:hover .disc {
     transform: none;
   }
 }
+.hm .watch svg {
+  width: 41%;
+  height: 41%;
+  margin-left: 0;
+  stroke-width: 1.55;
+}
 .watch .disc {
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  background: linear-gradient(150deg, #a5a5ff4d, #4450fe24 78%);
+  box-shadow:
+    0 0 0 5px #0d122245,
+    inset 0 1px 5px #9aa3ff4d;
+}
+.watch:hover .disc {
+  background: var(--blue);
 }
 .cover:not(:hover) .disc {
   background: #22263794;
