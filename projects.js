@@ -1,0 +1,66 @@
+// Add an entry per project. See README.md for the media and sync rules.
+const projects = [
+  {
+    id: "story",
+    category: "youtube",
+    title: {
+      fa: "گاراژ شبانه",
+      en: "Night Shift",
+    },
+    note: {
+      fa: "نور سرد گاراژ به رنگ کهربایی درآمده و سایه‌ها آبی مانده‌اند.",
+      en: "The garage lights shift from teal to amber while the shadows stay blue.",
+    },
+    demo: true,
+    ratio: 1.8972332015810276,
+    duration: 30.08,
+    synced: true,
+    audio: false,
+    before: "media/story.mp4",
+    beforePoster: "media/story.jpg",
+    after: "media/story-grade.mp4",
+    poster: "media/story-grade.jpg",
+  },
+  {
+    id: "short",
+    category: "instagram",
+    title: {
+      fa: "پرترهٔ استودیویی",
+      en: "Studio Portrait",
+    },
+    note: {
+      fa: "در نسخهٔ سیاه‌وسفید، تغییر نور روی چهره بیشتر به چشم می‌آید.",
+      en: "The monochrome grade brings out the movement of light across the face.",
+    },
+    demo: true,
+    ratio: 0.5625,
+    duration: 6.373,
+    synced: true,
+    audio: false,
+    before: "media/short.mp4",
+    beforePoster: "media/short.jpg",
+    after: "media/short-grade.mp4",
+    poster: "media/short-grade.jpg",
+  },
+  {
+    id: "brand",
+    category: "brand",
+    title: {
+      fa: "بعد از غروب",
+      en: "After Sundown",
+    },
+    note: {
+      fa: "نور قرمز روی چهره و پل به طیف آبی و بنفش تغییر کرده است.",
+      en: "A cooler palette shifts the red light on the face and bridge toward violet.",
+    },
+    demo: true,
+    ratio: 1.8972222222222221,
+    duration: 16.72,
+    synced: true,
+    audio: false,
+    before: "media/brand.mp4",
+    beforePoster: "media/brand.jpg",
+    after: "media/brand-grade.mp4",
+    poster: "media/brand-grade.jpg",
+  },
+];
