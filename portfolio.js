@@ -329,14 +329,25 @@ async function start() {
   started = true;
   updateAudio();
   try {
-    const jobs = visible().map((video) => {
+    const tracks = visible();
+    const jobs = tracks.map(async (video) => {
       attach(video);
       video.playbackRate = 1;
       if (Math.abs(video.currentTime - time) > 0.04) video.currentTime = time;
-      return video.play();
+      // Start both loads within the click gesture for mobile browsers.
+      await video.play();
+      if (id !== revision) return;
+      // Hold the first frame if the other half is still buffering.
+      if (tracks.some((v) => v !== video && (v.readyState < 3 || v.seeking)))
+        video.pause();
     });
     await Promise.all(jobs);
     if (id !== revision) return;
+    const held = tracks.filter((v) => v.paused && !v.ended);
+    if (held.length) {
+      await Promise.all(held.map((v) => v.play()));
+      if (id !== revision) return;
+    }
     loading(false);
     tick();
     timer = setInterval(tick, 100);
