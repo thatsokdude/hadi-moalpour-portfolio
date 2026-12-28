@@ -20,6 +20,9 @@
   --lav: #ada7ff;
   --sky: #7e9ffe;
   --indigo: #4450fe;
+  --lens-rim:
+    inset 0 1px 0 #fff3, inset 1px 0 1px #baccff15, inset 0 -1px 1px #95b5ff26;
+  --press: cubic-bezier(0.2, 0.85, 0.26, 1.24);
   --hairline: rgb(175 193 255 / 0.16);
   --edge: max(6vw, (100% - 1410px) / 2);
   --sans: "Albert Sans", Vazirmatn, sans-serif;
@@ -118,24 +121,35 @@ footer a {
   display: flex;
   align-items: center;
 }
+/* Reflected edges stay crisp over both the reel and the stills. */
 .glass {
+  --blur: 18px;
   background:
-    linear-gradient(145deg, #b7ccff14, transparent 55%, #91acff0a), #10162788;
-  border: 1px solid #c0d2ff42;
+    linear-gradient(
+      123deg,
+      #d5e3ff1a,
+      transparent 30%,
+      transparent 76%,
+      #8d9fff12
+    ),
+    var(--tint, #10162a99);
+  border: 1px solid #c7d4ff33;
+  border-top-color: #edf4ff52;
   box-shadow:
-    inset 0 1px 0 #ffffff26,
-    inset 0 -1px 1px #c2ceff0e,
-    0 5px 16px #02030c21;
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+    var(--lens-rim),
+    0 10px 28px #03061536;
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(155%);
+  backdrop-filter: blur(var(--blur)) saturate(155%);
 }
 .mast {
+  --tint: #0b102060;
   position: absolute;
-  inset: 0 var(--edge) auto;
+  inset: 20px var(--edge) auto;
   z-index: 3;
-  height: 92px;
+  height: 68px;
+  padding-inline: clamp(20px, 2.15vw, 34px);
   justify-content: space-between;
-  border-bottom: 1px solid #dde6ff26;
+  border-radius: 22px;
 }
 .logo {
   font-size: 18px;
@@ -187,36 +201,72 @@ footer a:hover {
   color: var(--ice);
 }
 .tools {
-  gap: clamp(14px, 2vw, 32px);
+  gap: 14px;
+}
+.social {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-inline-start: 12px;
+}
+.social::before {
+  content: "";
+  width: 1px;
+  height: 21px;
+  position: absolute;
+  inset-inline-start: 0;
+  background: #e7efff38;
 }
 .handle {
-  gap: 8px;
-  font-size: 16px;
-  font-weight: 540;
+  width: 42px;
+  height: 42px;
+  justify-content: center;
+  color: #e2e8ff;
+  border-radius: 14px;
+  transition:
+    background-color 0.26s,
+    color 0.26s,
+    transform 0.25s var(--ease);
+}
+.handle:hover,
+.handle:focus-visible {
+  background-color: #c6d8ff19;
+  color: white;
+}
+.handle:active {
+  transform: scale(0.94);
 }
 .telegram {
   fill: currentColor;
   stroke: none;
-  transition: transform 0.3s var(--ease);
 }
-.handle .telegram {
-  fill: url(#iris);
-  width: 22px;
-  height: 22px;
+.handle svg,
+.cta svg,
+.tel svg,
+.copyPhone svg,
+.copy svg {
+  transition: transform 0.42s var(--press);
 }
-.cta:hover .telegram,
-.handle:hover .telegram {
-  transform: translate(2px, -2px) rotate(-6deg);
+:is(.cta, .handle):is(:hover, :focus-visible) .telegram {
+  transform: translate(2px, -2px) rotate(-7deg);
+}
+:is(.cta, .handle):is(:hover, :focus-visible) .waIcon {
+  transform: translateY(-2px) rotate(-10deg) scale(1.1);
+}
+.cta:is(:hover, :focus-visible) .chat {
+  transform: translateY(-2px) rotate(5deg);
 }
 .lang {
   height: 40px;
-  min-width: 101px;
-  border-radius: 22px;
+  min-width: 96px;
+  border-radius: 13px;
   justify-content: center;
   gap: 8px;
   font-size: 14px;
   font-weight: 550;
-  transition: background-color 0.25s;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
 }
 .lang svg {
   width: 18px;
@@ -224,8 +274,9 @@ footer a:hover {
   stroke-width: 1.45;
   color: #dbe2ff;
 }
-.lang:hover {
-  background-color: #49598d55;
+.lang:hover,
+.lang:focus-visible {
+  background-color: #c6d8ff19;
 }
 .intro {
   position: relative;
@@ -341,51 +392,71 @@ h1 {
   min-height: 56px;
   width: fit-content;
   justify-content: center;
-  gap: 19px;
-  padding: 12px 23px;
-  background: linear-gradient(167deg, #829aff -32%, #5269fe 32%, #414bdf 87%);
-  border-radius: 13px;
-  color: #fff;
-  font-weight: 620;
+  gap: 15px;
+  padding: 12px 27px;
+  border-radius: 17px;
+  border: 1px solid #b1beff61;
+  border-top-color: #d5dfffab;
+  color: white;
+  font-weight: 640;
   box-shadow:
-    inset 0 1px 0 #d6dfff9e,
-    inset 0 -1px 0 #ada7ff55,
-    inset 0 0 0 1px #a5a5ff62,
-    0 6px 28px #304ccc29;
+    var(--lens-rim),
+    inset 0 -3px 7px #242e9e36,
+    0 7px 24px #121e632b;
+  overflow: hidden;
   transition:
-    box-shadow 0.32s,
-    transform 0.35s var(--ease);
+    transform 0.36s var(--press),
+    box-shadow 0.3s,
+    border-color 0.3s,
+    background-color 0.3s;
+}
+.cta:not(.whatsapp) {
+  background: linear-gradient(164deg, #7c90ff -12%, #5069f5 33%, #3943ce 91%);
+  box-shadow:
+    var(--lens-rim),
+    inset 0 2px 8px #c7d5ff24,
+    0 8px 24px #3544e429;
 }
 .cta:before {
   position: absolute;
-  inset: 1px;
   content: "";
-  border-radius: inherit;
-  z-index: -1;
+  pointer-events: none;
+  inset: 0;
   background: linear-gradient(
-    157deg,
-    #e9f5ff40,
-    transparent 33%,
-    transparent 78%,
-    #ada7ff33
+    130deg,
+    transparent 8%,
+    #f3f8ff1c 37%,
+    #f3f8ff36 48%,
+    transparent 74%
   );
-  transition: opacity 0.3s;
-  opacity: 0.52;
+  transform: translateX(-73%);
+  transition: transform 0.6s var(--ease);
+  z-index: -1;
 }
-.cta:hover {
+.cta:is(:hover, :focus-visible) {
+  border-color: #d3deffad;
   box-shadow:
-    inset 0 1px #dbe6ff,
-    inset 0 0 0 1px #acaaff80,
-    0 5px 30px #3e48f747;
-  transform: translateY(-2px);
+    var(--lens-rim),
+    inset 0 1px 10px #cedcff33,
+    0 10px 28px #485ae53d;
+  transform: translateY(-3px);
 }
-.cta:hover:before {
-  opacity: 1;
+.cta:is(:hover, :focus-visible):before {
+  transform: translateX(34%);
 }
 .cta:active,
 .lang:active {
-  transform: scale(0.98);
+  transform: scale(0.963);
+  transition-duration: 95ms;
 }
+:is(.cta, .handle):active svg:is(.waIcon, .telegram, .chat) {
+  transform: scale(0.9);
+  transition-duration: 95ms;
+}
+.actions .cta {
+  min-width: 173px;
+}
+
 .jump {
   gap: 8px;
   min-height: 44px;
@@ -434,40 +505,83 @@ h2 {
   margin-top: 6px;
 }
 .modes {
+  --tint: #12162794;
+  position: relative;
+  isolation: isolate;
   padding: 4px;
-  border-radius: 16px;
-  gap: 4px;
-  border-color: #a7bfff2e;
-  background-color: #121623;
+  width: 316px;
+  border-radius: 19px;
+}
+:root[lang="en"] .modes {
+  width: 352px;
 }
 .modes button {
-  color: #bfc6d9;
+  flex: 1;
+  color: #cbd2e4;
   font-size: 15px;
   font-weight: 550;
   justify-content: center;
-  gap: 9px;
-  min-width: 80px;
-  min-height: 42px;
-  border-radius: 12px;
-  padding-inline: 17px;
+  gap: 7px;
+  min-width: 0;
+  min-height: 43px;
+  border-radius: 14px;
   transition:
-    color 0.23s,
-    background-color 0.25s;
+    color 0.25s,
+    transform 0.3s var(--press);
 }
 .modes button:hover {
   color: white;
+}
+.modes button:active {
+  transform: scale(0.955);
 }
 .modes svg {
   width: 18px;
   height: 18px;
 }
 .modes button[aria-pressed="true"] {
-  background: linear-gradient(170deg, #a4baff30, transparent 80%), #343c63;
-  box-shadow:
-    inset 0 0 0 1px #cbd8ff36,
-    inset 0 1px 0 #dfeaff61,
-    0 2px 7px #03061150;
-  color: #fff;
+  background: #384369;
+  color: white;
+}
+@supports selector(:has(*)) {
+  .modes button[aria-pressed="true"] {
+    background: transparent;
+  }
+  .modes {
+    --segments: 3;
+    --step: 1;
+    --sign: 1;
+  }
+  :root[dir="rtl"] .modes {
+    --sign: -1;
+  }
+  .modes:has([data-mode="split"][hidden]) {
+    --segments: 2;
+  }
+  .modes:has([data-mode="before"][aria-pressed="true"]) {
+    --step: 0;
+  }
+  .modes:has([data-mode="after"][aria-pressed="true"]) {
+    --step: calc(var(--segments) - 1);
+  }
+  .modes::before {
+    position: absolute;
+    content: "";
+    z-index: -1;
+    inset-block: 4px;
+    inset-inline-start: 4px;
+    width: calc((100% - 8px) / var(--segments));
+    border-radius: 14px;
+    background:
+      linear-gradient(155deg, #e9f0ff38, #8397ff0f 65%, #acb8ff36), #384577a8;
+    box-shadow:
+      var(--lens-rim),
+      inset 0 0 0 1px #c5d2ff50,
+      inset 0 2px 3px #fff2,
+      0 3px 7px #0004;
+    transform: translateX(calc(100% * var(--step) * var(--sign)));
+    transition: transform 0.39s var(--press);
+  }
 }
 .workGrid {
   display: grid;
@@ -575,7 +689,7 @@ h2 {
 }
 .divider {
   position: absolute;
-  inset: 0 0 60px;
+  inset: 0 0 71px;
   pointer-events: none;
 }
 .divider:before {
@@ -583,7 +697,7 @@ h2 {
   content: "";
   left: var(--split);
   top: 0;
-  bottom: -60px;
+  bottom: -71px;
   width: 2px;
   transform: translateX(-50%);
   background: linear-gradient(#f4f7ff 75%, transparent);
@@ -594,7 +708,7 @@ h2 {
   display: grid;
   place-items: center;
   left: clamp(24px, var(--split), 100% - 24px);
-  top: calc(50% + 30px);
+  top: calc(50% + 35px);
   width: 46px;
   height: 46px;
   transform: translate(-50%, -50%);
@@ -636,19 +750,16 @@ h2 {
     inset 0 0 12px #f0f4ff70;
 }
 .transport {
+  --tint: #080d1c9e;
+  --blur: 12px;
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: 15px;
+  left: 16px;
+  right: 16px;
   gap: 14px;
   justify-content: center;
-  padding: 30px 18px 16px;
-  background: linear-gradient(transparent, #02030ad6);
-  pointer-events: none;
-}
-.transport button,
-.transport input {
-  pointer-events: auto;
+  padding: 5px 8px;
+  border-radius: 19px;
 }
 .transport button {
   width: 44px;
@@ -662,7 +773,13 @@ h2 {
   background-color: #b0c7ff30;
 }
 .transport .playback {
-  border-color: #ffffff8c;
+  background: #c7d5ff23;
+  box-shadow:
+    inset 0 1px 0 #fff5,
+    inset 0 0 0 1px #eef4ff38;
+}
+.transport .playback:hover {
+  background: #c7d5ff47;
 }
 .transport .play {
   fill: currentColor;
@@ -925,15 +1042,44 @@ body:has(.stage.big) {
   font-size: 17px;
 }
 .contact {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 1fr 0.88fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
   padding-block: clamp(78px, 7vw, 115px);
-  gap: 7vw;
-  background: linear-gradient(124deg, #050608 23%, #080b14 67%, #0e1020);
+  gap: 6.5vw;
+  background: #050608;
+  overflow: hidden;
+}
+.contact:focus {
+  outline: none;
+}
+/* A cropped reflection of the bridge lights behind the message pane. */
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 40% 0 0;
+  background:
+    linear-gradient(90deg, transparent 10%, #050608 98%),
+    url("media/brand-grade.jpg") right 57% / auto 211% no-repeat;
+  opacity: 0.53;
+  mask-image: linear-gradient(transparent, #000 32%, #000 72%, transparent);
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 32%,
+    #000 72%,
+    transparent
+  );
+}
+:root[lang="en"] .contact::before {
+  inset: 0 0 0 40%;
+  transform: scaleX(-1);
 }
 .channels,
-.whatsapp,
+.callLine,
 .tel,
+.copyPhone,
 .copyRow,
 .copy,
 .catalog,
@@ -948,28 +1094,67 @@ body:has(.stage.big) {
   flex-wrap: wrap;
 }
 .channels a {
-  min-width: 146px;
-  min-height: 52px;
+  min-width: 152px;
+  min-height: 54px;
   gap: 11px;
   padding: 10px 24px;
   justify-content: center;
   font-weight: 620;
 }
 .whatsapp {
-  border-radius: 13px;
-  color: #f0f3ff;
-  transition: background-color 0.2s;
+  --tint: #222b4866;
+  border-color: #dae6ff47;
+  border-top-color: #dae6ff70;
 }
-.whatsapp:hover {
-  background-color: #3b456e7a;
+.whatsapp:is(:hover, :focus-visible) {
+  background-color: #3b4f82a6;
+}
+.callLine {
+  gap: 6px;
+  margin-top: 18px;
+  position: relative;
+  width: fit-content;
 }
 .tel {
-  margin-top: 20px;
   gap: 10px;
-  width: fit-content;
   color: var(--secondary);
   padding-block: 7px;
   font-size: 15px;
+}
+.copyPhone {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: var(--ice);
+  transition:
+    background-color 0.24s,
+    transform 0.24s;
+}
+.copyPhone svg {
+  width: 17px;
+  height: 17px;
+}
+.copyPhone:hover,
+.copyPhone:focus-visible {
+  background-color: #b3c9ff1c;
+}
+.copyPhone:active {
+  transform: scale(0.92);
+}
+.copyPhone:not(.done) .check,
+.copyPhone.done svg:first-child {
+  display: none;
+}
+.phoneFeedback {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 100%;
+  color: var(--ice);
+  font-size: 13px;
+}
+.tel:hover svg {
+  transform: rotate(-12deg);
 }
 .tel bdi {
   color: var(--ice);
@@ -985,11 +1170,15 @@ body:has(.stage.big) {
   text-decoration: underline;
 }
 .brief {
+  --tint: #10172c88;
+  --blur: 24px;
   padding: clamp(22px, 2.3vw, 38px);
-  border: 1px solid #c8ceff27;
-  border-radius: 20px;
-  background: linear-gradient(150deg, #aabaff13, #657bff06), #0b0d16;
-  box-shadow: inset 0 1px 0 #e4edff14;
+  border-radius: 24px;
+  border-inline-end-color: #d7dfff54;
+  box-shadow:
+    var(--lens-rim),
+    inset 0 0 12px #acbcff12,
+    0 18px 50px #02030c45;
 }
 .brief label {
   font-weight: 700;
@@ -1005,7 +1194,7 @@ body:has(.stage.big) {
   font: inherit;
   font-size: 15px;
   line-height: 1.95;
-  background: #04071475;
+  background: #0407138c;
   border-radius: 10px;
   border: 1px solid #9bb4ef26;
   resize: vertical;
@@ -1013,6 +1202,9 @@ body:has(.stage.big) {
   display: block;
   width: 100%;
   min-height: 180px;
+  field-sizing: content;
+  max-height: 50vh;
+  box-shadow: inset 0 2px 5px #01040a50;
 }
 :root[lang="en"] #draft {
   line-height: 1.64;
@@ -1024,9 +1216,24 @@ body:has(.stage.big) {
 }
 .copy {
   min-height: 42px;
-  color: var(--ice);
+  padding-inline: 16px;
+  border-radius: 13px;
+  border: 1px solid #d2e1ff36;
+  background: #bbccff12;
+  box-shadow: inset 0 1px 0 #fff2;
+  color: #ebefff;
   gap: 8px;
+  flex-shrink: 0;
+  transition:
+    background-color 0.25s,
+    transform 0.25s;
   font-weight: 570;
+}
+.copy:hover:not(:disabled) {
+  background: #b6c8ff24;
+}
+.copy:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .copy svg {
   width: 18px;
@@ -1113,10 +1320,11 @@ footer svg {
     --edge: 4.5vw;
   }
   .mast {
-    height: 78px;
+    height: 62px;
+    inset-block-start: 15px;
   }
   .tools {
-    gap: 15px;
+    gap: 6px;
   }
   .logo {
     font-size: 16px;
@@ -1125,8 +1333,12 @@ footer svg {
   .logo svg {
     width: 45px;
   }
-  .handle span {
-    display: none;
+  .social {
+    padding-inline-start: 6px;
+  }
+  .handle {
+    width: 38px;
+    height: 40px;
   }
   .lang {
     min-width: 92px;
@@ -1146,6 +1358,7 @@ footer svg {
     flex-wrap: nowrap;
   }
   .actions .cta {
+    min-width: 157px;
     gap: 10px;
     padding-inline: 16px;
     font-size: 15px;
@@ -1153,11 +1366,6 @@ footer svg {
   .jump {
     gap: 5px;
     font-size: 14px;
-  }
-  :root[lang="en"] .actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
   }
   .workGrid {
     grid-template-columns: 1.85fr 1fr;
@@ -1183,13 +1391,6 @@ footer svg {
   }
   .services article {
     gap: 15px;
-  }
-}
-@media (min-width: 900px) and (max-width: 1080px) {
-  :root[lang="en"] .actions {
-    align-items: center;
-    flex-direction: row;
-    gap: 17px;
   }
 }
 @media (min-width: 821px) and (max-width: 1023px) {
@@ -1223,7 +1424,7 @@ footer svg {
 }
 @media (max-width: 820px) {
   .logo span,
-  .handle {
+  .social {
     display: none;
   }
   nav {
@@ -1285,7 +1486,11 @@ footer svg {
   .contact {
     grid-template-columns: 1fr;
     align-items: start;
-    gap: 32px;
+    gap: 40px;
+  }
+  .contact::before,
+  :root[lang="en"] .contact::before {
+    inset: 35% 0 0;
   }
 }
 @media (max-width: 720px) {
@@ -1293,7 +1498,10 @@ footer svg {
     --edge: 5.6vw;
   }
   .mast {
-    height: 70px;
+    height: 55px;
+    inset: 12px 3.8vw auto;
+    padding-inline: 3vw 1.8vw;
+    border-radius: 18px;
   }
   .logo svg {
     width: 42px;
@@ -1365,7 +1573,8 @@ footer svg {
   }
   .actions .cta {
     min-height: 51px;
-    padding: 12px 16px;
+    padding: 12px 18px;
+    min-width: 0;
     font-size: 14px;
     gap: 12px;
     margin: 0;
@@ -1401,21 +1610,20 @@ footer svg {
   .cutNote {
     margin-top: 11px;
   }
-  .modes {
+  .modes,
+  :root[lang="en"] .modes {
     width: 100%;
-    border-radius: 15px;
+    border-radius: 18px;
   }
   .modes button {
     flex: 1;
     min-width: 0;
     min-height: 40px;
     font-size: 14px;
-    padding-inline: 5px;
-    gap: 7px;
+    padding-inline: 2px;
+    gap: 4px;
   }
-  .modes [data-mode="split"] {
-    flex: 1.4;
-  }
+
   .stage {
     border-radius: 12px;
   }
@@ -1487,8 +1695,15 @@ footer svg {
     flex: 1;
     padding-inline: 10px;
   }
-  .tel {
+  .callLine {
     margin-top: 13px;
+  }
+  .tel {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .tel bdi {
+    font-size: 16px;
   }
   .contact .brief p {
     font-size: 13px;
@@ -1514,8 +1729,10 @@ footer svg {
 }
 @container (max-width:560px) {
   .transport {
-    gap: 8px;
-    padding: 20px 10px 9px;
+    padding: 2px 5px;
+    inset: auto 7px 7px;
+    border-radius: 15px;
+    gap: 7px;
   }
   .transport time {
     font-size: 11px;
@@ -1549,10 +1766,10 @@ footer svg {
     height: 19px;
   }
   .divider {
-    bottom: 44px;
+    bottom: 53px;
   }
   .divider:before {
-    bottom: -44px;
+    bottom: -53px;
   }
 }
 @media (max-width: 400px) {
@@ -1582,6 +1799,9 @@ footer svg {
   }
 }
 @media (max-width: 360px) {
+  .modes svg {
+    display: none;
+  }
   .lang {
     min-width: 60px;
   }
@@ -1615,8 +1835,56 @@ footer svg {
     animation: none !important;
     transition: none !important;
   }
-  .cta:hover,
+  .cta:is(:hover, :focus-visible, :active),
+  :is(.cta, .handle):is(:hover, :focus-visible, :active)
+    svg:is(.waIcon, .telegram, .chat),
+  .handle:active,
+  .copy:active:not(:disabled),
+  .copyPhone:active,
+  .modes button:active,
+  .lang:active,
+  .jump:hover svg,
+  .tel:hover svg,
   .pick:hover img {
     transform: none;
+  }
+  .cta::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    --tint: #111624;
+  }
+  .mast,
+  .brief,
+  .transport,
+  .whatsapp {
+    background-image: linear-gradient(
+      115deg,
+      #c2d5ff22,
+      #9eb2ff06 26%,
+      transparent 55%,
+      #7d97ff14 90%,
+      #a8bfff1f
+    );
+  }
+  .brief {
+    --tint: #14182b;
+  }
+  .contact::before {
+    opacity: 0.29;
+  }
+  .whatsapp:is(:hover, :focus-visible) {
+    background-color: #233252;
+  }
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass {
+    --tint: #101623ed;
   }
 }

@@ -8,7 +8,7 @@ const projects = [
       en: "Night Shift",
     },
     note: {
-      fa: "نور سرد گاراژ به رنگ کهربایی درآمده و سایه‌ها آبی مانده‌اند.",
+      fa: "نور گاراژ از فیروزه‌ای به کهربایی تغییر کرده و سایه‌ها آبی مانده‌اند.",
       en: "The garage lights shift from teal to amber while the shadows stay blue.",
     },
     demo: true,
@@ -29,7 +29,7 @@ const projects = [
       en: "Studio Portrait",
     },
     note: {
-      fa: "در نسخهٔ سیاه‌وسفید، تغییر نور روی چهره بیشتر به چشم می‌آید.",
+      fa: "در نسخهٔ سیاه‌وسفید، تغییرات نور روی چهره بیشتر دیده می‌شود.",
       en: "The monochrome grade brings out the movement of light across the face.",
     },
     demo: true,
@@ -50,7 +50,7 @@ const projects = [
       en: "After Sundown",
     },
     note: {
-      fa: "نور قرمز روی چهره و پل به طیف آبی و بنفش تغییر کرده است.",
+      fa: "در نسخهٔ نهایی، طیف آبی و بنفش جای نور قرمز روی چهره و پل را گرفته است.",
       en: "A cooler palette shifts the red light on the face and bridge toward violet.",
     },
     demo: true,

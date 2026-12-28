@@ -7,7 +7,9 @@ const language = $(".lang");
 const draft = $("#draft");
 const drafts = { fa: draft.value, en: draft.dataset.templateEn };
 const feedback = $(".feedback");
-let feedbackTimer;
+const copyPhone = $(".copyPhone");
+const phoneFeedback = $(".phoneFeedback");
+let feedbackTimer, phoneTimer;
 let lang = "fa";
 const say = (fa, en) => (lang === "fa" ? fa : en);
 const english = all("[data-en]");
@@ -39,6 +41,8 @@ function localize(next) {
   $("span", language).textContent = say("English", "فارسی");
   draft.value = drafts[lang];
   feedback.textContent = "";
+  phoneFeedback.textContent = "";
+  copyPhone.classList.remove("done");
   updateCopy();
   drawLibrary();
   updateLabels();
@@ -57,27 +61,65 @@ language.addEventListener("click", () => {
 function updateCopy() {
   $(".copy").disabled = !draft.value.trim();
 }
+// Select a template field in one tap without changing user-written text.
+const fields = new Set(
+  Object.values(drafts).flatMap((text) => text.match(/\[[^\]\n]+\]/g) || []),
+);
+draft.addEventListener("click", () => {
+  const caret = draft.selectionStart;
+  if (caret !== draft.selectionEnd) return;
+  const start = draft.value.lastIndexOf("[", caret);
+  const end = draft.value.indexOf("]", caret);
+  if (start < 0 || end < 0 || !fields.has(draft.value.slice(start, end + 1)))
+    return;
+  draft.setSelectionRange(start, end + 1);
+});
 draft.addEventListener("input", () => {
   updateCopy();
   feedback.textContent = "";
 });
-$(".copy").addEventListener("click", async () => {
-  let copied = false;
+async function copyText(value, source) {
   try {
-    await navigator.clipboard.writeText(draft.value);
-    copied = true;
+    await navigator.clipboard.writeText(value);
+    return true;
   } catch {
-    draft.focus({ preventScroll: true });
-    draft.select();
+    // Keep the message or phone number selected for manual copying on older browsers.
+    const selection = window.getSelection();
+    if (source === draft) {
+      draft.focus({ preventScroll: true });
+      draft.select();
+    } else {
+      selection?.selectAllChildren(source);
+    }
     try {
-      copied = document.execCommand("copy");
-    } catch {}
+      if (!document.execCommand("copy")) return false;
+      if (source !== draft) selection?.removeAllRanges();
+      return true;
+    } catch {
+      return false;
+    }
   }
+}
+$(".copy").addEventListener("click", async () => {
+  const copied = await copyText(draft.value, draft);
   feedback.textContent = copied
-    ? say("کپی شد", "Copied")
-    : say("متن رو انتخاب و کپی کنید.", "Select the message and copy it.");
+    ? say("پیام کپی شد", "Message copied")
+    : say("متن را انتخاب و کپی کنید.", "Select the message and copy it.");
   clearTimeout(feedbackTimer);
   feedbackTimer = setTimeout(() => (feedback.textContent = ""), 3000);
+});
+copyPhone.addEventListener("click", async () => {
+  const number = $(".tel bdi");
+  const copied = await copyText(number.textContent.replace(/\s/g, ""), number);
+  copyPhone.classList.toggle("done", copied);
+  phoneFeedback.textContent = copied
+    ? say("شماره کپی شد", "Number copied")
+    : say("شماره را انتخاب و کپی کنید.", "Select the number and copy it.");
+  clearTimeout(phoneTimer);
+  phoneTimer = setTimeout(() => {
+    copyPhone.classList.remove("done");
+    phoneFeedback.textContent = "";
+  }, 2600);
 });
 
 // The hero never decodes alongside a playing project.
